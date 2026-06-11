@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>峇里島盛夏 Chill 五日假期</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom timeline styles */
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #cbd5e1;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -0.35rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 3px solid #eff6ff;
+        }
+        body {
+            font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="bg-white shadow-sm fixed w-full z-50 top-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-blue-600">🏖️峇里島盛夏 Chill </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="text-gray-600 hover:text-blue-600 font-medium">行程總覽</a>
+                    <a href="#transport" class="text-gray-600 hover:text-blue-600 font-medium">交通住宿</a>
+                    <a href="#itinerary" class="text-gray-600 hover:text-blue-600 font-medium">每日行程</a>
+                  　<a href="#preparation" class="text-gray-600 hover:text-blue-600 font-medium">行前準備</a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-blue-600 focus:outline-none text-2xl">
+                        ☰
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#overview" class="block px-3 py-2 text-gray-600 font-medium">行程總覽</a>
+                <a href="#transport" class="block px-3 py-2 text-gray-600 font-medium">交通住宿</a>
+                <a href="#itinerary" class="block px-3 py-2 text-gray-600 font-medium">每日行程</a>
+                <a href="#food" class="block px-3 py-2 text-gray-600 font-medium">美食地圖</a>
+                <a href="#preparation" class="block px-3 py-2 text-gray-600 font-medium">行前準備</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 pb-10 bg-blue-50 text-center px-4">
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-800 mb-4">峇里島盛夏 Chill 五日假期</h1>
+        <p class="text-lg text-slate-600">為您專屬客製化的渡假體驗</p>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <section id="overview" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-blue-500 pb-2 mb-6 inline-block">📌 行程總覽</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <div class="text-3xl mb-2">👥</div>
+                    <h3 class="text-lg font-bold text-slate-700">旅遊人數</h3>
+                    <p class="text-slate-600 mt-1">8位貴賓</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <div class="text-3xl mb-2">📅</div>
+                    <h3 class="text-lg font-bold text-slate-700">旅遊日期</h3>
+                    <p class="text-slate-600 mt-1">2026/07/04 – 2026/07/08</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <div class="text-3xl mb-2">💰</div>
+                    <h3 class="text-lg font-bold text-slate-700">行程報價</h3>
+                    <p class="text-slate-600 mt-1">報價：NT$ 38,500元/人</p>                    
+                    <p class="text-slate-600 mt-1">*匯款*優惠價：NT$ 37,500元/人</p>
+                    <p class="text-sm text-slate-400">訂金: NT$ 20,000/人</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-700">✅ 費用包含</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-700">❌ 費用不含</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-slate-600 align-top">
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>四晚住宿及每日早餐</li>
+                                    <li>行程內容之餐食、門票</li>
+                                    <li>獨立包車</li>
+                                    <li>當地中文導遊一名</li>
+                                    <li>來回經濟艙團體機票及相關稅費</li>
+                                </ul>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-slate-600 align-top">
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>導遊及司機服務費，每人每日10 美金，共50 美金/每位貴賓(不分成人、兒童及嬰兒)</li>
+                                    <li>床頭、行李等服務人員小費</li>
+                                    <li>私人消費、護照費用</li>
+                                    <li>印尼落地簽證約35美金/人</li>
+                                    <li>峇里島旅遊稅約10美金/人</li>
+                                    <li>旅遊平安險及不便險</li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="transport" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-blue-500 pb-2 mb-6 inline-block">✈️ 交通與住宿</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">🛫 預計航班資訊 【長榮航空】</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="font-semibold text-blue-700">去程 BR255</p>
+                            <p class="text-sm text-slate-600">桃園 (TPE) ➔ 峇里島 (DPS)</p>
+                            <p class="text-sm font-medium mt-1">時間: 09:50 ~ 15:15　(最終時間以航空公司為主)</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg">
+                            <p class="font-semibold text-blue-700">回程 BR256</p>
+                            <p class="text-sm text-slate-600">峇里島 (DPS) ➔ 桃園 (TPE)</p>
+                            <p class="text-sm font-medium mt-1">時間: 16:30 ~ 22:00　(最終時間以航空公司為主) </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center">🏨 住宿安排</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 border border-blue-100 rounded-lg">
+                            <p class="font-semibold text-slate-1000">D1~D3： Anathera Resort Kuta 或同級</p>
+                            <p class="text-sm text-blue-800 mb-2">房型: Grand Deluxe City View</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query= Anathera Resort Kuta" target="_blank" class="text-xs text-gery-600 hover:underline">📍 查看 Google Maps</a>
+                        </div>
+                        <div class="p-4 bg-blue-50 border border-blue-100 rounded-lg">
+                            <p class="font-semibold text-slate-1000">D3~D5：美樂茲渡假村 Grand Mirage Resort</p>
+                            <p class="text-sm text-blue-800 mb-2">房型: New Premiere Garden View</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query= Grand Mirage Resort & Thalasso Bali" target="_blank" class="text-xs text-gery-600 hover:underline">📍 查看 Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="itinerary" class="scroll-mt-24">
+            <h2 class="text-2xl font-bold text-slate-800 border-b-2 border-blue-500 pb-2 mb-6 inline-block">🗺️ 每日行程規劃</h2>
+            
+            <div class="space-y-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-blue-600 mb-4">07/04 Day 1　抵達峇里島</h3>
+                    <div class="timeline-container">
+                        <div class="relative mb-6">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　✈️ 台北飛往峇里島</h4>
+                            <p class="text-sm text-slate-600 mt-1">搭乘班機前往峇里島，機上享用餐食跟精采娛樂。</p>
+                            <span class="inline-block mt-2 px-2 py-1 bg-slate-100 text-xs rounded text-slate-600">🚗 交通: 飛機</span>
+                        </div>
+                        <div class="relative mb-6">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🛒 換匯 & 當地超市採購趣</h4>
+                            <p class="text-sm text-slate-600 mt-1">抵達後由親切的當地中文導遊帶領進行換匯與超市採買。</p>
+                            <p class="text-xs text-blue-500 mt-1">建議每人準備300~500美金</p>
+                        </div>
+                        <div class="relative mb-2">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🌅 漫步金巴蘭沙灘</h4>
+                            <p class="text-sm text-slate-600 mt-1">欣賞絕美日落與豐盛的晚餐。</p>
+                                                       <div class="mt-3 bg-orange-50 p-3 rounded-lg text-sm">
+                                <b>今日餐食：</b> 🍽️早餐：X 　🍽️午餐：機上餐食　🍽️晚餐：金巴蘭海鮮BBQ
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-blue-600 mb-4">07/05 Day 2　野生動物與沙灘百貨</h3>
+                    <div class="timeline-container">
+                        <div class="relative mb-6">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🦁最大野生動物園 Bali Safari(含遊園車及動物秀體驗)</h4>
+                            <p class="text-sm text-slate-600 mt-1">結合野生動物保育與主題遊園的動物園。園內可近距離看到多種動物，包括非洲獅、孟加拉虎、馬來熊、長頸鹿、斑馬、犀牛與大象等，還有各式熱帶鳥類與爬蟲類展示。旅客可搭乘遊園車穿越仿自然棲地，體驗沉浸式的動物探險氛圍，也能欣賞動物互動與表演，是結合教育與娛樂的熱門親子景點。</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=The Amazing Taman Safari Bali " target="_blank" class="inline-block mt-1 text-sm text-gery-600 hover:underline">📍 Google Maps 導航</a>
+                        </div>
+                        <div class="relative mb-2">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🛍️沙灘百貨 ICONBALI(逛特色選物店，品嚐印尼特色美食)</h4>
+                            <p class="text-sm text-slate-600 mt-1">結合海景購物與文化體驗，是近年最熱門的打卡地之一。其中最具特色的是館內的「水上市場（Floating Market）」，以水道與船型攤位打造，販售峇里島在地小吃、甜點與手作商品，遊客可以一邊逛、一邊體驗傳統市集氛圍。商場整體採開放式設計，從購物、美食到海灘步道無縫連接，還能直接走到海邊欣賞海景與日出，融合購物、文化與度假感於一體。</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=ICONBALI" target="_blank" class="inline-block mt-1 text-sm text-gery-600 hover:underline">📍 Google Maps 導航</a>
+                            <div class="mt-3 bg-orange-50 p-3 rounded-lg text-sm">
+                                <b>今日餐食：</b> 🍽️早餐：飯店內享用 　🍽️午餐：方便遊玩 動物園內自理（推薦～獅子玻璃屋餐廳）　🍽️晚餐：方便遊玩 百貨內自理
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-blue-600 mb-4">07/06 Day 3　海豚親親與巧克力手作體驗</h3>
+                    <div class="timeline-container">
+                        <div class="relative mb-6">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🐬 異國海洋公園Bali Exotic Marine Park ~海豚親親體驗</h4>
+                            <p class="text-sm text-slate-600 mt-1">走進峇里島海洋互動園區，展開結合娛樂與教育的海豚互動體驗行程。在專業人員的引導與安全規劃下，旅客可近距離觀察海豚行為，並參與餵食、撫觸及合影等互動活動，其中最受歡迎的「海豚親親體驗」，讓旅客與海豚進行溫馨互動，留下難忘回憶。</p>
+
+                            <p class="text-sm text-slate-600 mt-1">本行程以海洋生態教育與動物保育理念為基礎，透過輕鬆互動方式，讓旅客更深入了解海豚的習性與智慧，適合親子家庭、情侶及喜愛動物的旅客參加。</p>
+                           <a href="https://www.google.com/maps/search/?api=1&query=Bali Exotic Marine Park" target="_blank" class="inline-block mt-1 text-sm text-gery-600 hover:underline">📍 Google Maps 導航</a>
+                        </div>
+                        <div class="relative mb-6">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🍫 Krakakoa Chocolate Cafe & Factory手作巧克力體驗</h4>
+                            <p class="text-sm text-slate-600 mt-1">一座充滿巧克力香氣的夢幻工坊，空氣中瀰漫著可可的濃郁香味，讓人還沒開始體驗就已經被療癒，在專業人員的帶領下，親手挑選巧克力基底，再自由搭配堅果、果乾、糖粒等配料，打造一塊完全屬於自己的創意巧克力。從融化、攪拌到裝飾，每一步都充滿樂趣與驚喜，完成後還可以把作品帶回家，甜蜜感直接延續到旅程之外；現場也能看到可可豆如何一步步變成巧克力的過程，從原料到成品的轉換，就像走進一場小型巧克力魔法秀，還能現場試吃不同濃度與風味的巧克力，感受可可的多層次魅力。</p>
+                            <a href="https://www.google.com/maps/search/?api=1&query= Krakakoa Flagship store" target="_blank" class="inline-block mt-1 text-sm text-gery-600 hover:underline">📍 Google Maps 導航</a>
+                        </div>
+                        <div class="relative mb-2">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　💆 異國風 Young SPA Bali峇里島式按摩 90分鐘</h4>
+                            <p class="text-sm text-slate-600 mt-1">按摩師順著人體氣脈流動的方向按摩，深沉而緩和的力道，針對您全身經絡，能減輕及解除緊繃的筋肉，還能幫助淋巴排除體內毒素，使您神清氣爽、活化您的血液循環，促進身體的新陳代謝。</p>
+<a href="https://www.google.com/maps/search/?api=1&query= Young SPA Bali" target="_blank" class="inline-block mt-1 text-sm text-gery-600 hover:underline">📍 Google Maps 導航</a>
+
+                            <div class="mt-3 bg-orange-50 p-3 rounded-lg text-sm">
+                                <b>今日餐食：</b> 🍽️早餐：飯店內享用 　🍽️午餐：峇里島特色沙嗲餐　🍽️晚餐：Kunyit at Anvaya 五星特色料理*不定期舞蹈表演*
+                          </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-blue-600 mb-4">07/07 Day 4　渡假村全日放鬆</h3>
+                    <div class="timeline-container">
+                        <div class="relative mb-2">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🏖️ 享受美樂茲渡假村設施</h4>
+                            <p class="text-sm text-slate-600 mt-1">無邊際泳池、沙灘、非動力水上設施、健身房、自行車、親子水陸樂園、泡泡派對、漂漂河。</p>
+                            <div class="mt-3 bg-orange-50 p-3 rounded-lg text-sm">
+                                 <b>今日餐食：</b> 🍽️早餐：渡假村內享用 　🍽️午餐：方便遊玩 渡假村內自理　🍽️晚餐：方便遊玩 渡假村內自理                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-blue-600 mb-4">07/08 Day 5　伴手禮採購與賦歸</h3>
+                    <div class="timeline-container">
+                        <div class="relative mb-6">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　🎁 峇里島悠閒時光 & 採買伴手禮</h4>
+                            <p class="text-sm text-slate-600 mt-1">享受最後的悠閒時光並採買特色零食及紀念品。</p>
+                        </div>
+                        <div class="relative mb-2">
+                            <div class="timeline-dot"></div>
+                            <h4 class="font-bold text-slate-800">　✈️ 峇里島飛往台北</h4>
+                            <p class="text-sm text-slate-600 mt-1">搭機返回溫暖的家。</p>
+                            <div class="mt-3 bg-orange-50 p-3 rounded-lg text-sm">
+                                <b>今日餐食：</b> 🍽️早餐：渡假村內享用 　🍽️午餐：峇里島必吃 Wahaha 豬肋排　🍽️晚餐：機上餐食                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="bg-slate-800 text-slate-300 py-8 text-center text-sm">
+        <div class="max-w-5xl mx-auto px-4">
+            <p class="mb-2 font-bold text-white text-base">慶澤旅行社規劃</p>
+            <p>旅遊規劃師：陳俊宏 Jimmy Chen</p>
+            <p>電話: 02-2507-2255 | 傳真: 02-2515-0728 | Email: festour.group@gmail.com</p>
+            <p class="mt-1">地址: 台北市中山區民權東路三段37號3樓之1</p>
+            <p class="mt-1 text-slate-500">品保北:1301 交觀甲:6524</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // 2. 美食地圖篩選功能
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const foodItems = document.querySelectorAll('.food-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update Active Button Style
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-blue-600', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-600');
+                    });
+                    btn.classList.remove('bg-white', 'text-slate-600');
+                    btn.classList.add('bg-blue-600', 'text-white');
+
+                    // Filter Logic
+                    const filterValue = btn.getAttribute('data-filter');
+                    foodItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
